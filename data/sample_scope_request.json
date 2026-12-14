@@ -1,0 +1,32 @@
+{
+  "drawing_id": "DRW-1042",
+  "scope_items": [
+    {
+      "scope_item_id": "S-01",
+      "what": "Install 24-core Fiber Cable",
+      "where": "Cabinet A to Pole 4",
+      "category": "FIBER",
+      "sor_code": "FIB-24C-INST",
+      "quantity": "150",
+      "unit": "m"
+    },
+    {
+      "scope_item_id": "S-02",
+      "what": "Mount Power Enclosure",
+      "where": "Pole 4",
+      "category": "POWER",
+      "sor_code": "PWR-ENC-01",
+      "quantity": "2",
+      "unit": "ea"
+    },
+    {
+      "scope_item_id": "S-03",
+      "what": "Excavate Standard Trench",
+      "where": "Road Crossing",
+      "category": "CIVIL",
+      "sor_code": "CIV-TRENCH-01",
+      "quantity": "40",
+      "unit": "m"
+    }
+  ]
+}

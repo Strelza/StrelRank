@@ -1,0 +1,8 @@
+sor_code,description,unit,unit_rate,category
+FIB-24C-INST,Install 24-core Fiber Optic Cable,m,25.00,FIBER
+FIB-48C-INST,Install 48-core Fiber Optic Cable,m,38.50,FIBER
+PWR-ENC-01,Mount Outdoor Power Enclosure,ea,450.00,POWER
+PWR-CBL-16MM,Supply and Lay 16mm Power Cable,m,18.75,POWER
+CIV-TRENCH-01,Excavate and Backfill Standard Trench,m,65.00,CIVIL
+ANT-5G-MNT,Mount 5G Panel Antenna on Monopole,ea,320.00,RF
+EAR-ROD-01,Install Copper Earthing Rod and Pit,ea,190.00,EARTHING

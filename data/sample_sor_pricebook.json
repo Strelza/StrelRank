@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "sor_code": "FIB-24C-INST",
+      "description": "Install 24-core Fiber Optic Cable",
+      "unit": "m",
+      "unit_rate": "25.00",
+      "category": "FIBER"
+    },
+    {
+      "sor_code": "FIB-48C-INST",
+      "description": "Install 48-core Fiber Optic Cable",
+      "unit": "m",
+      "unit_rate": "38.50",
+      "category": "FIBER"
+    },
+    {
+      "sor_code": "PWR-ENC-01",
+      "description": "Mount Outdoor Power Enclosure",
+      "unit": "ea",
+      "unit_rate": "450.00",
+      "category": "POWER"
+    },
+    {
+      "sor_code": "PWR-CBL-16MM",
+      "description": "Supply and Lay 16mm Power Cable",
+      "unit": "m",
+      "unit_rate": "18.75",
+      "category": "POWER"
+    },
+    {
+      "sor_code": "CIV-TRENCH-01",
+      "description": "Excavate and Backfill Standard Trench",
+      "unit": "m",
+      "unit_rate": "65.00",
+      "category": "CIVIL"
+    },
+    {
+      "sor_code": "ANT-5G-MNT",
+      "description": "Mount 5G Panel Antenna on Monopole",
+      "unit": "ea",
+      "unit_rate": "320.00",
+      "category": "RF"
+    },
+    {
+      "sor_code": "EAR-ROD-01",
+      "description": "Install Copper Earthing Rod and Pit",
+      "unit": "ea",
+      "unit_rate": "190.00",
+      "category": "EARTHING"
+    }
+  ]
+}
