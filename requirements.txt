@@ -1,6 +1,6 @@
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
-sqlalchemy[asyncio]>=2.0.32
+sqlalchemy[asyncio]>=2.0.32,<2.1
 aiosqlite>=0.20.0
 greenlet>=3.0.0
 pydantic>=2.8.0

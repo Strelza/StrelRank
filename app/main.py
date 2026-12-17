@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.v1.router import api_router
 from app.core.database import init_db
 
 
@@ -21,13 +22,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(api_router, prefix="/api/v1")
+
 
 @app.get("/health", tags=["Health"])
 async def health_check() -> dict[str, str]:
     """Liveness probe."""
     return {"status": "ok"}
-
-
-# TODO: Import and mount your v1 API router here, e.g.:
-# from app.api.v1.router import api_router
-# app.include_router(api_router, prefix="/api/v1")
