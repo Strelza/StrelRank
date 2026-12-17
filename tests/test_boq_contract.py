@@ -159,3 +159,55 @@ async def test_boq_calculate_and_warnings(async_client: AsyncClient) -> None:
     assert export_res.status_code == 200
     assert "text/csv" in export_res.headers.get("content-type", "")
     assert "FIB-24C-INST" in export_res.text
+
+
+@pytest.mark.asyncio
+async def test_boq_invalid_quantity_category_filter_and_404(async_client: AsyncClient) -> None:
+    await async_client.post(
+        "/api/v1/sor/import",
+        json={"items": [{
+            "sor_code": "CABLE-01",
+            "description": "Cable",
+            "unit": "m",
+            "unit_rate": "10.00",
+            "category": "FIBER",
+        }]},
+    )
+    response = await async_client.post(
+        "/api/v1/boq/calculate",
+        json={
+            "drawing_id": "DRW-EDGE",
+            "scope_items": [
+                {
+                    "scope_item_id": "ZERO",
+                    "what": "Zero quantity",
+                    "where": "Site",
+                    "category": "FIBER",
+                    "sor_code": "CABLE-01",
+                    "quantity": "0",
+                    "unit": "M",
+                },
+                {
+                    "scope_item_id": "VALID",
+                    "what": "Valid cable",
+                    "where": "Site",
+                    "category": "FIBER",
+                    "sor_code": "CABLE-01",
+                    "quantity": "3",
+                    "unit": "m",
+                },
+            ],
+        },
+    )
+    assert response.status_code in (200, 201)
+    body = response.json()
+    assert Decimal(str(body["grand_total"])) == Decimal("30.00")
+    assert len(body["warnings"]) == 1
+
+    boq_id = body["boq_id"]
+    filtered = await async_client.get(f"/api/v1/boq/{boq_id}?category=FIBER&page=1&page_size=1")
+    assert filtered.status_code == 200
+    assert len(filtered.json()["items"]) == 1
+
+    missing = await async_client.get("/api/v1/boq/not-a-real-boq")
+    assert missing.status_code == 404

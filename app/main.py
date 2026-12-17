@@ -1,10 +1,12 @@
 """FastAPI application entry point."""
 
 from contextlib import asynccontextmanager
+from py_compile import main
 
 from fastapi import FastAPI
 
 from app.core.database import init_db
+from app.api.v1.router import api_router
 
 
 @asynccontextmanager
@@ -21,6 +23,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(api_router, prefix="/api/v1")
+
 
 @app.get("/health", tags=["Health"])
 async def health_check() -> dict[str, str]:
@@ -29,5 +33,8 @@ async def health_check() -> dict[str, str]:
 
 
 # TODO: Import and mount your v1 API router here, e.g.:
-# from app.api.v1.router import api_router
-# app.include_router(api_router, prefix="/api/v1")
+from app.api.v1.router import api_router
+app.include_router(api_router, prefix="/api/v1")
+if main == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
